@@ -1,7 +1,7 @@
 import { Module } from '@nestjs/common';
-import { TypeOrmModule } from '@nestjs/typeorm';
 import { ProgramasService } from './programas.service';
 import { ProgramasController } from './programas.controller';
+import { TypeOrmModule } from '@nestjs/typeorm';
 import { Programa } from './entities/programa.entity';
 
 @Module({

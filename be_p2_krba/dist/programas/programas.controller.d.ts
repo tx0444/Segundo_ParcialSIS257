@@ -8,5 +8,5 @@ export declare class ProgramasController {
     findAll(): Promise<import("./entities/programa.entity").Programa[]>;
     findOne(id: string): Promise<import("./entities/programa.entity").Programa>;
     update(id: string, updateProgramaDto: UpdateProgramaDto): Promise<import("./entities/programa.entity").Programa>;
-    remove(id: string): Promise<void>;
+    remove(id: string): Promise<import("./entities/programa.entity").Programa>;
 }

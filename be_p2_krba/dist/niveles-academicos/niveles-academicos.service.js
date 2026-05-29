@@ -15,15 +15,15 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.NivelesAcademicosService = void 0;
 const common_1 = require("@nestjs/common");
 const typeorm_1 = require("@nestjs/typeorm");
-const typeorm_2 = require("typeorm");
 const nivel_academico_entity_1 = require("./entities/nivel-academico.entity");
+const typeorm_2 = require("typeorm");
 let NivelesAcademicosService = class NivelesAcademicosService {
-    nivelesRepository;
-    constructor(nivelesRepository) {
-        this.nivelesRepository = nivelesRepository;
+    nivelesAcademicosRepository;
+    constructor(nivelesAcademicosRepository) {
+        this.nivelesAcademicosRepository = nivelesAcademicosRepository;
     }
     async onModuleInit() {
-        const count = await this.nivelesRepository.count();
+        const count = await this.nivelesAcademicosRepository.count();
         if (count === 0) {
             const niveles = [
                 { nombre: 'Diplomado', descripcion: 'Programa de postgrado de corta duración' },
@@ -32,13 +32,13 @@ let NivelesAcademicosService = class NivelesAcademicosService {
                 { nombre: 'Doctorado', descripcion: 'Programa del más alto nivel académico e investigativo' },
             ];
             for (const nivel of niveles) {
-                await this.nivelesRepository.save(this.nivelesRepository.create(nivel));
+                await this.nivelesAcademicosRepository.save(this.nivelesAcademicosRepository.create(nivel));
             }
-            console.log('Niveles Académicos inicializados correctamente.');
+            console.log('Niveles academicos inicializados correctamente.');
         }
     }
     async findAll() {
-        return await this.nivelesRepository.find();
+        return this.nivelesAcademicosRepository.find({ order: { nombre: 'ASC' } });
     }
 };
 exports.NivelesAcademicosService = NivelesAcademicosService;

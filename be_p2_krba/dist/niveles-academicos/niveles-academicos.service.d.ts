@@ -1,9 +1,9 @@
 import { OnModuleInit } from '@nestjs/common';
-import { Repository } from 'typeorm';
 import { NivelAcademico } from './entities/nivel-academico.entity';
+import { Repository } from 'typeorm';
 export declare class NivelesAcademicosService implements OnModuleInit {
-    private nivelesRepository;
-    constructor(nivelesRepository: Repository<NivelAcademico>);
+    private readonly nivelesAcademicosRepository;
+    constructor(nivelesAcademicosRepository: Repository<NivelAcademico>);
     onModuleInit(): Promise<void>;
     findAll(): Promise<NivelAcademico[]>;
 }

@@ -1,54 +1,74 @@
-import { IsString, IsInt, IsNumber, IsDateString, IsIn, IsNotEmpty, MaxLength, Min } from 'class-validator';
 import { ApiProperty } from '@nestjs/swagger';
-import { Type } from 'class-transformer';
+import { Transform, Type } from 'class-transformer';
+import {
+  IsDateString,
+  IsDefined,
+  IsIn,
+  IsInt,
+  IsNotEmpty,
+  IsNumber,
+  IsString,
+  MaxLength,
+  Min,
+} from 'class-validator';
 
 export class CreateProgramaDto {
-  @ApiProperty({ description: 'ID del nivel académico asociado' })
+  @ApiProperty()
+  @IsDefined({ message: 'El id del nivel academico es obligatorio' })
   @Type(() => Number)
-  @IsInt()
-  @IsNotEmpty()
-  idNivelAcademico: number;
+  @IsInt({ message: 'El id del nivel academico debe ser un numero entero' })
+  @Min(1, { message: 'El id del nivel academico debe ser un numero entero positivo' })
+  readonly idNivelAcademico: number;
 
-  @ApiProperty({ description: 'Nombre del programa', maxLength: 100 })
-  @IsString()
-  @IsNotEmpty()
-  @MaxLength(100)
-  nombre: string;
+  @ApiProperty()
+  @IsNotEmpty({ message: 'El nombre es obligatorio' })
+  @IsString({ message: 'El nombre debe ser una cadena de texto' })
+  @MaxLength(100, { message: 'El nombre no puede tener mas de 100 caracteres' })
+  @Transform(({ value }): string | undefined => (typeof value === 'string' ? value.trim() : value))
+  readonly nombre: string;
 
-  @ApiProperty({ description: 'Descripción detallada del programa', maxLength: 2000 })
-  @IsString()
-  @IsNotEmpty()
-  @MaxLength(2000)
-  descripcion: string;
+  @ApiProperty()
+  @IsNotEmpty({ message: 'La descripcion es obligatoria' })
+  @IsString({ message: 'La descripcion debe ser una cadena de texto' })
+  @MaxLength(2000, { message: 'La descripcion no puede tener mas de 2000 caracteres' })
+  @Transform(({ value }): string | undefined => (typeof value === 'string' ? value.trim() : value))
+  readonly descripcion: string;
 
-  @ApiProperty({ description: 'Versión del programa (ej: 1, 2)' })
+  @ApiProperty()
+  @IsDefined({ message: 'La version es obligatoria' })
   @Type(() => Number)
-  @IsInt()
-  @IsNotEmpty()
-  @Min(1)
-  version: number;
+  @IsInt({ message: 'La version debe ser un numero entero' })
+  @Min(1, { message: 'La version debe ser un numero entero positivo' })
+  readonly version: number;
 
-  @ApiProperty({ description: 'Duración en meses' })
+  @ApiProperty()
+  @IsDefined({ message: 'La duracion en meses es obligatoria' })
   @Type(() => Number)
-  @IsInt()
-  @IsNotEmpty()
-  @Min(1)
-  duracionMeses: number;
+  @IsInt({ message: 'La duracion en meses debe ser un numero entero' })
+  @Min(1, { message: 'La duracion en meses debe ser un numero entero positivo' })
+  readonly duracionMeses: number;
 
-  @ApiProperty({ description: 'Costo total del programa en bolivianos (Bs.)' })
+  @ApiProperty()
+  @IsDefined({ message: 'El costo es obligatorio' })
   @Type(() => Number)
-  @IsNumber({ maxDecimalPlaces: 2 })
-  @IsNotEmpty()
-  @Min(0)
-  costo: number;
+  @IsNumber({ maxDecimalPlaces: 2 }, { message: 'El costo debe ser un numero valido' })
+  @Min(0, { message: 'El costo no puede ser negativo' })
+  readonly costo: number;
 
-  @ApiProperty({ description: 'Fecha de inicio del programa' })
-  @IsDateString()
-  @IsNotEmpty()
-  fechaInicio: string;
+  @ApiProperty()
+  @IsNotEmpty({ message: 'La fecha de inicio es obligatoria' })
+  @IsDateString({}, { message: 'La fecha de inicio no es valida' })
+  readonly fechaInicio: string;
 
-  @ApiProperty({ description: 'Estado actual', enum: ['En Planificación', 'En curso', 'Finalizado'] })
-  @IsIn(['En Planificación', 'En curso', 'Finalizado'])
-  @IsNotEmpty()
-  estado: string;
+  @ApiProperty({ enum: ['Derecho', 'Educacion', 'Ingenieria', 'Salud'] })
+  @IsNotEmpty({ message: 'El area de conocimiento es obligatoria' })
+  @IsIn(['Derecho', 'Educacion', 'Ingenieria', 'Salud'], {
+    message: 'El area de conocimiento no es valida',
+  })
+  readonly areaConocimiento: string;
+
+  @ApiProperty({ enum: ['En Planificación', 'En curso', 'Finalizado'] })
+  @IsNotEmpty({ message: 'El estado es obligatorio' })
+  @IsIn(['En Planificación', 'En curso', 'Finalizado'], { message: 'El estado no es valido' })
+  readonly estado: string;
 }

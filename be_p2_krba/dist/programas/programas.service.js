@@ -15,19 +15,20 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.ProgramasService = void 0;
 const common_1 = require("@nestjs/common");
 const typeorm_1 = require("@nestjs/typeorm");
-const typeorm_2 = require("typeorm");
 const programa_entity_1 = require("./entities/programa.entity");
+const typeorm_2 = require("typeorm");
 let ProgramasService = class ProgramasService {
     programasRepository;
     constructor(programasRepository) {
         this.programasRepository = programasRepository;
     }
     async create(createProgramaDto) {
-        const programa = this.programasRepository.create(createProgramaDto);
-        return await this.programasRepository.save(programa);
+        const programa = new programa_entity_1.Programa();
+        Object.assign(programa, createProgramaDto);
+        return this.programasRepository.save(programa);
     }
     async findAll() {
-        return await this.programasRepository.find({
+        return this.programasRepository.find({
             relations: { nivelAcademico: true },
             order: {
                 nivelAcademico: {
@@ -41,19 +42,18 @@ let ProgramasService = class ProgramasService {
             where: { id },
             relations: { nivelAcademico: true },
         });
-        if (!programa) {
-            throw new common_1.NotFoundException(`Programa con id ${id} no encontrado`);
-        }
+        if (!programa)
+            throw new common_1.NotFoundException('El programa no existe');
         return programa;
     }
     async update(id, updateProgramaDto) {
         const programa = await this.findOne(id);
-        this.programasRepository.merge(programa, updateProgramaDto);
-        return await this.programasRepository.save(programa);
+        Object.assign(programa, updateProgramaDto);
+        return this.programasRepository.save(programa);
     }
     async remove(id) {
         const programa = await this.findOne(id);
-        await this.programasRepository.softRemove(programa);
+        return this.programasRepository.softRemove(programa);
     }
 };
 exports.ProgramasService = ProgramasService;

@@ -9,8 +9,9 @@ export declare class Programa {
     duracionMeses: number;
     costo: number;
     fechaInicio: Date;
+    areaConocimiento: string;
     estado: string;
     fechaCreacion: Date;
-    fechaModificacion: Date;
+    fechaModicicaion: Date;
     fechaEliminacion: Date;
 }

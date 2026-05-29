@@ -1,57 +1,56 @@
 import {
-  Entity,
-  PrimaryGeneratedColumn,
   Column,
   CreateDateColumn,
-  UpdateDateColumn,
   DeleteDateColumn,
-  ManyToOne,
+  Entity,
   JoinColumn,
+  ManyToOne,
+  PrimaryGeneratedColumn,
+  UpdateDateColumn,
 } from 'typeorm';
 import { NivelAcademico } from '../../niveles-academicos/entities/nivel-academico.entity';
 
 @Entity('programas')
 export class Programa {
-  @PrimaryGeneratedColumn()
+  @PrimaryGeneratedColumn('identity')
   id: number;
 
-  @Column({ name: 'id_nivel_academico', type: 'int', nullable: false })
+  @Column('integer', { name: 'id_nivel_academico' })
   idNivelAcademico: number;
 
-  @ManyToOne(() => NivelAcademico, (nivel) => nivel.programas)
-  @JoinColumn({ name: 'id_nivel_academico' })
+  @ManyToOne(() => NivelAcademico, nivel => nivel.programas)
+  @JoinColumn({ name: 'id_nivel_academico', referencedColumnName: 'id' })
   nivelAcademico: NivelAcademico;
 
-  @Column({ type: 'varchar', length: 100, nullable: false })
+  @Column('varchar', { length: 100 })
   nombre: string;
 
-  @Column({ type: 'varchar', length: 2000, nullable: false })
+  @Column('varchar', { length: 2000 })
   descripcion: string;
 
-  @Column({ type: 'int', nullable: false })
+  @Column('integer')
   version: number;
 
-  @Column({ name: 'duracion_meses', type: 'int', nullable: false })
+  @Column('integer', { name: 'duracion_meses' })
   duracionMeses: number;
 
-  @Column({ type: 'decimal', precision: 10, scale: 2, nullable: false })
+  @Column('decimal', { precision: 10, scale: 2 })
   costo: number;
 
-  @Column({ name: 'fecha_inicio', type: 'date', nullable: false })
+  @Column('date', { name: 'fecha_inicio' })
   fechaInicio: Date;
 
-  @Column({
-    type: 'enum',
-    enum: ['En Planificación', 'En curso', 'Finalizado'],
-    nullable: false,
-  })
+  @Column('varchar', { length: 15, name: 'area_conocimiento', default: 'Derecho' })
+  areaConocimiento: string;
+
+  @Column('varchar', { length: 20, default: 'En Planificación' })
   estado: string;
 
   @CreateDateColumn({ name: 'fecha_creacion' })
   fechaCreacion: Date;
 
   @UpdateDateColumn({ name: 'fecha_modificacion' })
-  fechaModificacion: Date;
+  fechaModicicaion: Date;
 
   @DeleteDateColumn({ name: 'fecha_eliminacion' })
   fechaEliminacion: Date;

@@ -4,7 +4,7 @@ export declare class NivelAcademico {
     nombre: string;
     descripcion: string;
     fechaCreacion: Date;
-    fechaModificacion: Date;
+    fechaModicicaion: Date;
     fechaEliminacion: Date;
     programas: Programa[];
 }

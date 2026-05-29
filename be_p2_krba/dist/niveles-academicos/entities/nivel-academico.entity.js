@@ -17,21 +17,21 @@ let NivelAcademico = class NivelAcademico {
     nombre;
     descripcion;
     fechaCreacion;
-    fechaModificacion;
+    fechaModicicaion;
     fechaEliminacion;
     programas;
 };
 exports.NivelAcademico = NivelAcademico;
 __decorate([
-    (0, typeorm_1.PrimaryGeneratedColumn)(),
+    (0, typeorm_1.PrimaryGeneratedColumn)('identity'),
     __metadata("design:type", Number)
 ], NivelAcademico.prototype, "id", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'varchar', length: 20, nullable: false }),
+    (0, typeorm_1.Column)('varchar', { length: 20 }),
     __metadata("design:type", String)
 ], NivelAcademico.prototype, "nombre", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'varchar', length: 500, nullable: true }),
+    (0, typeorm_1.Column)('varchar', { length: 500, nullable: true }),
     __metadata("design:type", String)
 ], NivelAcademico.prototype, "descripcion", void 0);
 __decorate([
@@ -41,13 +41,13 @@ __decorate([
 __decorate([
     (0, typeorm_1.UpdateDateColumn)({ name: 'fecha_modificacion' }),
     __metadata("design:type", Date)
-], NivelAcademico.prototype, "fechaModificacion", void 0);
+], NivelAcademico.prototype, "fechaModicicaion", void 0);
 __decorate([
     (0, typeorm_1.DeleteDateColumn)({ name: 'fecha_eliminacion' }),
     __metadata("design:type", Date)
 ], NivelAcademico.prototype, "fechaEliminacion", void 0);
 __decorate([
-    (0, typeorm_1.OneToMany)(() => programa_entity_1.Programa, (programa) => programa.nivelAcademico),
+    (0, typeorm_1.OneToMany)(() => programa_entity_1.Programa, programa => programa.nivelAcademico),
     __metadata("design:type", Array)
 ], NivelAcademico.prototype, "programas", void 0);
 exports.NivelAcademico = NivelAcademico = __decorate([

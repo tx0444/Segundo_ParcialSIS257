@@ -22,55 +22,56 @@ let Programa = class Programa {
     duracionMeses;
     costo;
     fechaInicio;
+    areaConocimiento;
     estado;
     fechaCreacion;
-    fechaModificacion;
+    fechaModicicaion;
     fechaEliminacion;
 };
 exports.Programa = Programa;
 __decorate([
-    (0, typeorm_1.PrimaryGeneratedColumn)(),
+    (0, typeorm_1.PrimaryGeneratedColumn)('identity'),
     __metadata("design:type", Number)
 ], Programa.prototype, "id", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ name: 'id_nivel_academico', type: 'int', nullable: false }),
+    (0, typeorm_1.Column)('integer', { name: 'id_nivel_academico' }),
     __metadata("design:type", Number)
 ], Programa.prototype, "idNivelAcademico", void 0);
 __decorate([
-    (0, typeorm_1.ManyToOne)(() => nivel_academico_entity_1.NivelAcademico, (nivel) => nivel.programas),
-    (0, typeorm_1.JoinColumn)({ name: 'id_nivel_academico' }),
+    (0, typeorm_1.ManyToOne)(() => nivel_academico_entity_1.NivelAcademico, nivel => nivel.programas),
+    (0, typeorm_1.JoinColumn)({ name: 'id_nivel_academico', referencedColumnName: 'id' }),
     __metadata("design:type", nivel_academico_entity_1.NivelAcademico)
 ], Programa.prototype, "nivelAcademico", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'varchar', length: 100, nullable: false }),
+    (0, typeorm_1.Column)('varchar', { length: 100 }),
     __metadata("design:type", String)
 ], Programa.prototype, "nombre", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'varchar', length: 2000, nullable: false }),
+    (0, typeorm_1.Column)('varchar', { length: 2000 }),
     __metadata("design:type", String)
 ], Programa.prototype, "descripcion", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'int', nullable: false }),
+    (0, typeorm_1.Column)('integer'),
     __metadata("design:type", Number)
 ], Programa.prototype, "version", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ name: 'duracion_meses', type: 'int', nullable: false }),
+    (0, typeorm_1.Column)('integer', { name: 'duracion_meses' }),
     __metadata("design:type", Number)
 ], Programa.prototype, "duracionMeses", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ type: 'decimal', precision: 10, scale: 2, nullable: false }),
+    (0, typeorm_1.Column)('decimal', { precision: 10, scale: 2 }),
     __metadata("design:type", Number)
 ], Programa.prototype, "costo", void 0);
 __decorate([
-    (0, typeorm_1.Column)({ name: 'fecha_inicio', type: 'date', nullable: false }),
+    (0, typeorm_1.Column)('date', { name: 'fecha_inicio' }),
     __metadata("design:type", Date)
 ], Programa.prototype, "fechaInicio", void 0);
 __decorate([
-    (0, typeorm_1.Column)({
-        type: 'enum',
-        enum: ['En Planificación', 'En curso', 'Finalizado'],
-        nullable: false,
-    }),
+    (0, typeorm_1.Column)('varchar', { length: 15, name: 'area_conocimiento', default: 'Derecho' }),
+    __metadata("design:type", String)
+], Programa.prototype, "areaConocimiento", void 0);
+__decorate([
+    (0, typeorm_1.Column)('varchar', { length: 20, default: 'En Planificación' }),
     __metadata("design:type", String)
 ], Programa.prototype, "estado", void 0);
 __decorate([
@@ -80,7 +81,7 @@ __decorate([
 __decorate([
     (0, typeorm_1.UpdateDateColumn)({ name: 'fecha_modificacion' }),
     __metadata("design:type", Date)
-], Programa.prototype, "fechaModificacion", void 0);
+], Programa.prototype, "fechaModicicaion", void 0);
 __decorate([
     (0, typeorm_1.DeleteDateColumn)({ name: 'fecha_eliminacion' }),
     __metadata("design:type", Date)

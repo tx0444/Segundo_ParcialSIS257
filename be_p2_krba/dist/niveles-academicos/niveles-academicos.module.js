@@ -8,10 +8,10 @@ var __decorate = (this && this.__decorate) || function (decorators, target, key,
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.NivelesAcademicosModule = void 0;
 const common_1 = require("@nestjs/common");
-const typeorm_1 = require("@nestjs/typeorm");
-const nivel_academico_entity_1 = require("./entities/nivel-academico.entity");
 const niveles_academicos_service_1 = require("./niveles-academicos.service");
 const niveles_academicos_controller_1 = require("./niveles-academicos.controller");
+const typeorm_1 = require("@nestjs/typeorm");
+const nivel_academico_entity_1 = require("./entities/nivel-academico.entity");
 let NivelesAcademicosModule = class NivelesAcademicosModule {
 };
 exports.NivelesAcademicosModule = NivelesAcademicosModule;
@@ -20,7 +20,6 @@ exports.NivelesAcademicosModule = NivelesAcademicosModule = __decorate([
         imports: [typeorm_1.TypeOrmModule.forFeature([nivel_academico_entity_1.NivelAcademico])],
         controllers: [niveles_academicos_controller_1.NivelesAcademicosController],
         providers: [niveles_academicos_service_1.NivelesAcademicosService],
-        exports: [typeorm_1.TypeOrmModule],
     })
 ], NivelesAcademicosModule);
 //# sourceMappingURL=niveles-academicos.module.js.map

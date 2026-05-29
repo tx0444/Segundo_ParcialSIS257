@@ -1,32 +1,26 @@
 import { NestFactory } from '@nestjs/core';
 import { AppModule } from './app.module';
+import { ValidationPipe, VersioningType } from '@nestjs/common';
 import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
-import { ValidationPipe } from '@nestjs/common';
 
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
-  
-  // Habilitar CORS para el frontend
+
+  app.useGlobalPipes(new ValidationPipe({ transform: true, whitelist: true }));
+  app.setGlobalPrefix('api');
+  app.enableVersioning({ type: VersioningType.URI, defaultVersion: '1' });
   app.enableCors();
 
-  // Validaciones globales
-  app.useGlobalPipes(
-    new ValidationPipe({
-      whitelist: true,
-      transform: true,
-      transformOptions: { enableImplicitConversion: true },
-    }),
-  );
-
-  // Configuración de Swagger
   const config = new DocumentBuilder()
-    .setTitle('API de Programas de Postgrado')
-    .setDescription('API REST para la gestión de programas de postgrado')
+    .setTitle('API Programas de Postgrado')
+    .setDescription('API REST para gestion de programas de postgrado')
     .setVersion('1.0')
+    .addTag('programas, niveles-academicos')
     .build();
-  const document = SwaggerModule.createDocument(app, config);
-  SwaggerModule.setup('api', app, document);
+  const documentFactory = () => SwaggerModule.createDocument(app, config);
+  SwaggerModule.setup('api', app, documentFactory);
 
-  await app.listen(3000);
+  await app.listen(process.env.PORT ?? 3000);
+  console.log(`App corriendo en ${await app.getUrl()}`);
 }
 bootstrap();

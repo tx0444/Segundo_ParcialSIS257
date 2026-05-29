@@ -12,26 +12,23 @@ Object.defineProperty(exports, "__esModule", { value: true });
 exports.NivelesAcademicosController = void 0;
 const common_1 = require("@nestjs/common");
 const niveles_academicos_service_1 = require("./niveles-academicos.service");
-const swagger_1 = require("@nestjs/swagger");
 let NivelesAcademicosController = class NivelesAcademicosController {
-    nivelesService;
-    constructor(nivelesService) {
-        this.nivelesService = nivelesService;
+    nivelesAcademicosService;
+    constructor(nivelesAcademicosService) {
+        this.nivelesAcademicosService = nivelesAcademicosService;
     }
     findAll() {
-        return this.nivelesService.findAll();
+        return this.nivelesAcademicosService.findAll();
     }
 };
 exports.NivelesAcademicosController = NivelesAcademicosController;
 __decorate([
     (0, common_1.Get)(),
-    (0, swagger_1.ApiOperation)({ summary: 'Obtener todos los niveles académicos' }),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", []),
     __metadata("design:returntype", void 0)
 ], NivelesAcademicosController.prototype, "findAll", null);
 exports.NivelesAcademicosController = NivelesAcademicosController = __decorate([
-    (0, swagger_1.ApiTags)('niveles-academicos'),
     (0, common_1.Controller)('niveles-academicos'),
     __metadata("design:paramtypes", [niveles_academicos_service_1.NivelesAcademicosService])
 ], NivelesAcademicosController);

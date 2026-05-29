@@ -10,9 +10,9 @@ var __metadata = (this && this.__metadata) || function (k, v) {
 };
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CreateProgramaDto = void 0;
-const class_validator_1 = require("class-validator");
 const swagger_1 = require("@nestjs/swagger");
 const class_transformer_1 = require("class-transformer");
+const class_validator_1 = require("class-validator");
 class CreateProgramaDto {
     idNivelAcademico;
     nombre;
@@ -21,64 +21,76 @@ class CreateProgramaDto {
     duracionMeses;
     costo;
     fechaInicio;
+    areaConocimiento;
     estado;
 }
 exports.CreateProgramaDto = CreateProgramaDto;
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'ID del nivel académico asociado' }),
+    (0, swagger_1.ApiProperty)(),
+    (0, class_validator_1.IsDefined)({ message: 'El id del nivel academico es obligatorio' }),
     (0, class_transformer_1.Type)(() => Number),
-    (0, class_validator_1.IsInt)(),
-    (0, class_validator_1.IsNotEmpty)(),
+    (0, class_validator_1.IsInt)({ message: 'El id del nivel academico debe ser un numero entero' }),
+    (0, class_validator_1.Min)(1, { message: 'El id del nivel academico debe ser un numero entero positivo' }),
     __metadata("design:type", Number)
 ], CreateProgramaDto.prototype, "idNivelAcademico", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Nombre del programa', maxLength: 100 }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.IsNotEmpty)(),
-    (0, class_validator_1.MaxLength)(100),
+    (0, swagger_1.ApiProperty)(),
+    (0, class_validator_1.IsNotEmpty)({ message: 'El nombre es obligatorio' }),
+    (0, class_validator_1.IsString)({ message: 'El nombre debe ser una cadena de texto' }),
+    (0, class_validator_1.MaxLength)(100, { message: 'El nombre no puede tener mas de 100 caracteres' }),
+    (0, class_transformer_1.Transform)(({ value }) => (typeof value === 'string' ? value.trim() : value)),
     __metadata("design:type", String)
 ], CreateProgramaDto.prototype, "nombre", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Descripción detallada del programa', maxLength: 2000 }),
-    (0, class_validator_1.IsString)(),
-    (0, class_validator_1.IsNotEmpty)(),
-    (0, class_validator_1.MaxLength)(2000),
+    (0, swagger_1.ApiProperty)(),
+    (0, class_validator_1.IsNotEmpty)({ message: 'La descripcion es obligatoria' }),
+    (0, class_validator_1.IsString)({ message: 'La descripcion debe ser una cadena de texto' }),
+    (0, class_validator_1.MaxLength)(2000, { message: 'La descripcion no puede tener mas de 2000 caracteres' }),
+    (0, class_transformer_1.Transform)(({ value }) => (typeof value === 'string' ? value.trim() : value)),
     __metadata("design:type", String)
 ], CreateProgramaDto.prototype, "descripcion", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Versión del programa (ej: 1, 2)' }),
+    (0, swagger_1.ApiProperty)(),
+    (0, class_validator_1.IsDefined)({ message: 'La version es obligatoria' }),
     (0, class_transformer_1.Type)(() => Number),
-    (0, class_validator_1.IsInt)(),
-    (0, class_validator_1.IsNotEmpty)(),
-    (0, class_validator_1.Min)(1),
+    (0, class_validator_1.IsInt)({ message: 'La version debe ser un numero entero' }),
+    (0, class_validator_1.Min)(1, { message: 'La version debe ser un numero entero positivo' }),
     __metadata("design:type", Number)
 ], CreateProgramaDto.prototype, "version", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Duración en meses' }),
+    (0, swagger_1.ApiProperty)(),
+    (0, class_validator_1.IsDefined)({ message: 'La duracion en meses es obligatoria' }),
     (0, class_transformer_1.Type)(() => Number),
-    (0, class_validator_1.IsInt)(),
-    (0, class_validator_1.IsNotEmpty)(),
-    (0, class_validator_1.Min)(1),
+    (0, class_validator_1.IsInt)({ message: 'La duracion en meses debe ser un numero entero' }),
+    (0, class_validator_1.Min)(1, { message: 'La duracion en meses debe ser un numero entero positivo' }),
     __metadata("design:type", Number)
 ], CreateProgramaDto.prototype, "duracionMeses", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Costo total del programa en bolivianos (Bs.)' }),
+    (0, swagger_1.ApiProperty)(),
+    (0, class_validator_1.IsDefined)({ message: 'El costo es obligatorio' }),
     (0, class_transformer_1.Type)(() => Number),
-    (0, class_validator_1.IsNumber)({ maxDecimalPlaces: 2 }),
-    (0, class_validator_1.IsNotEmpty)(),
-    (0, class_validator_1.Min)(0),
+    (0, class_validator_1.IsNumber)({ maxDecimalPlaces: 2 }, { message: 'El costo debe ser un numero valido' }),
+    (0, class_validator_1.Min)(0, { message: 'El costo no puede ser negativo' }),
     __metadata("design:type", Number)
 ], CreateProgramaDto.prototype, "costo", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Fecha de inicio del programa' }),
-    (0, class_validator_1.IsDateString)(),
-    (0, class_validator_1.IsNotEmpty)(),
+    (0, swagger_1.ApiProperty)(),
+    (0, class_validator_1.IsNotEmpty)({ message: 'La fecha de inicio es obligatoria' }),
+    (0, class_validator_1.IsDateString)({}, { message: 'La fecha de inicio no es valida' }),
     __metadata("design:type", String)
 ], CreateProgramaDto.prototype, "fechaInicio", void 0);
 __decorate([
-    (0, swagger_1.ApiProperty)({ description: 'Estado actual', enum: ['En Planificación', 'En curso', 'Finalizado'] }),
-    (0, class_validator_1.IsIn)(['En Planificación', 'En curso', 'Finalizado']),
-    (0, class_validator_1.IsNotEmpty)(),
+    (0, swagger_1.ApiProperty)({ enum: ['Derecho', 'Educacion', 'Ingenieria', 'Salud'] }),
+    (0, class_validator_1.IsNotEmpty)({ message: 'El area de conocimiento es obligatoria' }),
+    (0, class_validator_1.IsIn)(['Derecho', 'Educacion', 'Ingenieria', 'Salud'], {
+        message: 'El area de conocimiento no es valida',
+    }),
+    __metadata("design:type", String)
+], CreateProgramaDto.prototype, "areaConocimiento", void 0);
+__decorate([
+    (0, swagger_1.ApiProperty)({ enum: ['En Planificación', 'En curso', 'Finalizado'] }),
+    (0, class_validator_1.IsNotEmpty)({ message: 'El estado es obligatorio' }),
+    (0, class_validator_1.IsIn)(['En Planificación', 'En curso', 'Finalizado'], { message: 'El estado no es valido' }),
     __metadata("design:type", String)
 ], CreateProgramaDto.prototype, "estado", void 0);
 //# sourceMappingURL=create-programa.dto.js.map

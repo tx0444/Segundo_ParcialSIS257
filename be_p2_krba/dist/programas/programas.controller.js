@@ -17,7 +17,6 @@ const common_1 = require("@nestjs/common");
 const programas_service_1 = require("./programas.service");
 const create_programa_dto_1 = require("./dto/create-programa.dto");
 const update_programa_dto_1 = require("./dto/update-programa.dto");
-const swagger_1 = require("@nestjs/swagger");
 let ProgramasController = class ProgramasController {
     programasService;
     constructor(programasService) {
@@ -42,8 +41,6 @@ let ProgramasController = class ProgramasController {
 exports.ProgramasController = ProgramasController;
 __decorate([
     (0, common_1.Post)(),
-    (0, swagger_1.ApiOperation)({ summary: 'Crear un nuevo programa' }),
-    (0, swagger_1.ApiResponse)({ status: 201, description: 'Programa creado exitosamente.' }),
     __param(0, (0, common_1.Body)()),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [create_programa_dto_1.CreateProgramaDto]),
@@ -51,14 +48,12 @@ __decorate([
 ], ProgramasController.prototype, "create", null);
 __decorate([
     (0, common_1.Get)(),
-    (0, swagger_1.ApiOperation)({ summary: 'Obtener todos los programas ordenados por nivel académico' }),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", []),
     __metadata("design:returntype", void 0)
 ], ProgramasController.prototype, "findAll", null);
 __decorate([
     (0, common_1.Get)(':id'),
-    (0, swagger_1.ApiOperation)({ summary: 'Obtener un programa por ID' }),
     __param(0, (0, common_1.Param)('id')),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [String]),
@@ -66,7 +61,6 @@ __decorate([
 ], ProgramasController.prototype, "findOne", null);
 __decorate([
     (0, common_1.Patch)(':id'),
-    (0, swagger_1.ApiOperation)({ summary: 'Actualizar un programa' }),
     __param(0, (0, common_1.Param)('id')),
     __param(1, (0, common_1.Body)()),
     __metadata("design:type", Function),
@@ -75,14 +69,12 @@ __decorate([
 ], ProgramasController.prototype, "update", null);
 __decorate([
     (0, common_1.Delete)(':id'),
-    (0, swagger_1.ApiOperation)({ summary: 'Eliminar lógicamente un programa' }),
     __param(0, (0, common_1.Param)('id')),
     __metadata("design:type", Function),
     __metadata("design:paramtypes", [String]),
     __metadata("design:returntype", void 0)
 ], ProgramasController.prototype, "remove", null);
 exports.ProgramasController = ProgramasController = __decorate([
-    (0, swagger_1.ApiTags)('programas'),
     (0, common_1.Controller)('programas'),
     __metadata("design:paramtypes", [programas_service_1.ProgramasService])
 ], ProgramasController);

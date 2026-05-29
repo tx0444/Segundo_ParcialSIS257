@@ -1,34 +1,34 @@
 import {
-  Entity,
-  PrimaryGeneratedColumn,
   Column,
   CreateDateColumn,
-  UpdateDateColumn,
   DeleteDateColumn,
+  Entity,
   OneToMany,
+  PrimaryGeneratedColumn,
+  UpdateDateColumn,
 } from 'typeorm';
 import { Programa } from '../../programas/entities/programa.entity';
 
 @Entity('niveles_academicos')
 export class NivelAcademico {
-  @PrimaryGeneratedColumn()
+  @PrimaryGeneratedColumn('identity')
   id: number;
 
-  @Column({ type: 'varchar', length: 20, nullable: false })
+  @Column('varchar', { length: 20 })
   nombre: string;
 
-  @Column({ type: 'varchar', length: 500, nullable: true })
+  @Column('varchar', { length: 500, nullable: true })
   descripcion: string;
 
   @CreateDateColumn({ name: 'fecha_creacion' })
   fechaCreacion: Date;
 
   @UpdateDateColumn({ name: 'fecha_modificacion' })
-  fechaModificacion: Date;
+  fechaModicicaion: Date;
 
   @DeleteDateColumn({ name: 'fecha_eliminacion' })
   fechaEliminacion: Date;
 
-  @OneToMany(() => Programa, (programa) => programa.nivelAcademico)
+  @OneToMany(() => Programa, programa => programa.nivelAcademico)
   programas: Programa[];
 }
